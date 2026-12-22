@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Still Studio — Architecture portfolio — DevSuzon</title>
+<meta name="description" content="Explore an architecture studio’s buildings through large photographs and individual project pages.">
+<link rel="prev" href="orbit.html">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="project-transition.js" defer blocking="render"></script>
+<script src="interactions.js" defer></script>
+<script src="lightbox.js" defer></script>
+</head>
+<body id="top">
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap bar detail-header">
+ <a href="index.html" class="logo"><img src="assets/mark.svg" alt="" width="30" height="37">DevSuzon</a>
+ <div class="row"><a href="work.html#gallery">Back to gallery</a><a class="button primary" href="index.html#contact">Let’s talk</a></div>
+ </div>
+</header>
+<main id="main" class="wrap detail" data-project="still-studio">
+ <section class="detail-hero">
+  <div>
+   <p class="kind">Concept · Architecture portfolio</p>
+   <h1>Still Studio<span>.</span></h1>
+   <p class="deck">Explore an architecture studio’s buildings through large photographs and individual project pages.</p>
+   <div class="row"><a class="button primary" href="#screens">View designs</a></div>
+  </div>
+  <div class="detail-cover"><span class="mockup" style="--tile:0% 100%"></span><button class="enlarge" aria-label="Enlarge Still Studio cover" hidden><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></button></div>
+ </section>
+ <section class="story">
+  <h2>Design story<span>.</span></h2>
+  <div><h3>Letting the building lead</h3><p>The opening image sets concrete against the soft edges of a tree. A restrained black-and-white palette carries that contrast through the portfolio and keeps the wordmark readable over the architecture.</p>
+   <h3>A second way to read a building</h3><p>A project page can move from the impression of a photograph to the precision of a plan. The two studies below show how an elevation and a courtyard plan can explain the same building at different scales.</p></div>
+ </section>
+ <section id="screens" class="screens">
+  <h2>Design explorations<span>.</span></h2>
+  <div><figure><a class="enlarge design" href="assets/studies/still-studio-1.svg" aria-label="Enlarge image. The elevation studies the rhythm of solid walls and openings."><img class="illustration" src="assets/studies/still-studio-1.svg" alt="The elevation studies the rhythm of solid walls and openings." loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a><figcaption>The elevation studies the rhythm of solid walls and openings.</figcaption></figure>
+   <figure><a class="enlarge design" href="assets/studies/still-studio-2.svg" aria-label="Enlarge image. A plan view shows how the rooms wrap around a central courtyard."><img class="illustration" src="assets/studies/still-studio-2.svg" alt="A plan view shows how the rooms wrap around a central courtyard." loading="lazy"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5"/></svg></a><figcaption>A plan view shows how the rooms wrap around a central courtyard.</figcaption></figure></div>
+ </section>
+ <div class="more-work">
+  <a rel="next" href="petal.html"><span>Next concept</span>Petal</a>
+  <a class="button primary" href="index.html#contact">Discuss a project</a>
+ </div>
+</main>
+<dialog id="lightbox" aria-label="Still Studio image gallery">
+ <div class="lightbar">
+  <strong>Still Studio</strong>
+  <span id="light-count"></span>
+  <div class="zoom-tools">
+   <button id="zoom-out" aria-label="Zoom out"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+   <button id="zoom-reset" aria-label="Reset zoom" title="Reset zoom">100%</button>
+   <button id="zoom-in" aria-label="Zoom in"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+  </div>
+  <button id="light-close" aria-label="Close image gallery" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+ </div>
+ <div class="light-stage"><div class="light-media"></div></div>
+ <div class="lightnav">
+  <button id="light-prev" aria-label="Previous image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg></button>
+  <p id="light-caption" aria-live="polite" aria-atomic="true"></p>
+  <button id="light-next" aria-label="Next image"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </div>
+</dialog>
+<footer class="wrap">
+ <a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="26" height="32">DevSuzon</a>
+ <small>© 2026 Mazharul Islam Suzon</small>
+ <div class="row"><a href="https://www.linkedin.com/in/mazharul-islam-sujon-12921a147/" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.instagram.com/suzon.official" rel="noopener" target="_blank">Instagram</a><a href="#top">Back to top</a></div>
+</footer>
+</body></html>

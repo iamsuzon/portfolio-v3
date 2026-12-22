@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All work — Mazharul Islam Suzon</title>
+<meta name="description" content="Browse Mazharul Islam Suzon’s concept gallery and case studies for Matjar Online, SyncToday, Matjar POS and Nazmart.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/mark.svg">
+<link rel="preload" href="assets/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer blocking="render"></script>
+<script src="project-transition.js" defer blocking="render"></script>
+<script src="interactions.js" defer></script>
+</head>
+<body id="top">
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+<symbol id="chat" viewBox="0 0 24 24"><path d="M22 11.6a9.7 9.7 0 0 1-10 9.2c-1.7 0-3.2-.3-4.6-.9L2 21.5l1.7-5.2A8.4 8.4 0 0 1 2 11.6a10 9.2 0 0 1 20 0Z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8c0 1 .9 2 2 2"/></symbol>
+<symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+</svg>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+ <div class="wrap bar">
+  <a href="index.html" class="logo"><img src="assets/mark.svg" alt="" width="30" height="37">DevSuzon</a>
+  <nav id="navigation" aria-label="Main"><a href="index.html">Home</a><a href="#gallery">Concepts</a><a href="#work">Case studies</a><a href="index.html#about">About</a></nav>
+  <div class="row"><a class="button primary" href="index.html#contact"><svg aria-hidden="true"><use href="#chat"/></svg>Let’s talk</a>
+  <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="navigation"><span></span><span></span></button></div>
+ </div>
+</header>
+<main id="main" class="archive">
+ <div class="wrap archive-head">
+  <h1>All work<span>.</span></h1>
+  <a href="index.html#gallery" class="button">Back to portfolio</a>
+ </div>
+ <section class="wrap section" id="gallery" aria-labelledby="gallery-title">
+  <div class="section-head">
+   <div><h2 id="gallery-title">Concept projects<span>.</span></h2></div>
+   <select id="gallery-filter" aria-label="Filter gallery by category" aria-controls="gallery-grid">
+    <option value="all">All categories</option>
+    <option value="website">Websites</option>
+    <option value="dashboard">Dashboards</option>
+    <option value="mobile">Mobile apps</option>
+   </select>
+  </div>
+  <div id="gallery-grid">
+   <!-- To replace a concept, change its text and replace the .mockup span with an img carrying the same class and an empty alt. -->
+   <button class="piece" data-slug="forma" data-category="website" data-description="Compare upholstery colors, check the price and add a lounge chair to the cart from one product page.">
+    <span class="mockup" style="--tile:0% 0%"></span><strong>Forma</strong><span>Furniture store</span>
+   </button>
+   <button class="piece" data-slug="ledger" data-category="dashboard" data-description="See how your balance has changed this month and check recent payments against the chart.">
+    <span class="mockup" style="--tile:50% 0%"></span><strong>Ledger</strong><span>Finance dashboard</span>
+   </button>
+   <button class="piece" data-slug="roam" data-category="website" data-description="Explore mountain destinations, compare trips and start planning a guided adventure.">
+    <span class="mockup" style="--tile:100% 0%"></span><strong>Roam</strong><span>Travel website</span>
+   </button>
+   <button class="piece" data-slug="tempo" data-category="mobile" data-description="Record a meeting in one tap and use the waveform to find a moment worth playing back.">
+    <span class="mockup" style="--tile:0% 50%"></span><strong>Tempo</strong><span>Voice recording app</span>
+   </button>
+   <button class="piece" data-slug="morrow" data-category="website" data-description="Browse a small collection of matcha blends and choose a tea for your morning routine.">
+    <span class="mockup" style="--tile:50% 50%"></span><strong>Morrow</strong><span>Matcha store</span>
+   </button>
+   <button class="piece" data-slug="orbit" data-category="dashboard" data-description="Track uptime, response times and active servers in one view for an operations team.">
+    <span class="mockup" style="--tile:100% 50%"></span><strong>Orbit</strong><span>Server dashboard</span>
+   </button>
+   <button class="piece" data-slug="still-studio" data-category="website" data-description="Explore an architecture studio’s buildings through large photographs and individual project pages.">
+    <span class="mockup" style="--tile:0% 100%"></span><strong>Still Studio</strong><span>Architecture portfolio</span>
+   </button>
+   <button class="piece" data-slug="petal" data-category="website" data-description="Choose a seasonal bouquet for a special occasion or arrange regular flower deliveries.">
+    <span class="mockup" style="--tile:50% 100%"></span><strong>Petal</strong><span>Flower delivery store</span>
+   </button>
+   <button class="piece" data-slug="stride" data-category="mobile" data-description="Map a run and review distance, pace and elapsed time alongside the route.">
+    <span class="mockup" style="--tile:100% 100%"></span><strong>Stride</strong><span>Running app</span>
+   </button>
+  </div>
+ </section>
+ <section class="wrap section" id="work">
+  <div class="section-head"><h2>Case studies<span>.</span></h2>
+  <div class="filters" role="group" aria-label="Filter projects">
+    <button aria-pressed="true" data-filter="all">All work</button><button aria-pressed="false" data-filter="commerce">E-commerce</button><button aria-pressed="false" data-filter="saas">SaaS</button><button aria-pressed="false" data-filter="mobile">Mobile</button>
+  </div></div>
+  <div class="projects">
+   <article data-type="commerce saas" id="matjar" data-slug="matjar-online">
+    <div class="cover stores" aria-hidden="true"><img src="assets/build-mobile.png" alt=""><img src="assets/orders-mobile.png" alt=""></div>
+    <div class="caption"><div><h3>Matjar Online</h3><p>E-commerce platform · UAE</p></div><button class="button project-open" aria-label="View Matjar Online case study">View project</button></div>
+    <template>
+     <p class="summary">A single platform for UAE merchants to build a storefront, accept payments and get orders out the door.</p>
+     <h4>The challenge</h4><p>Merchants need to sell in Arabic and English, keep stock accurate and hand orders to couriers. Each step depends on the same product and order data.</p>
+     <h4>My role</h4><p>I lead the platform team and write core features. We connected a Next.js storefront to Laravel and Node.js services backed by PostgreSQL. OpenAI and Gemini help merchants prepare product content and manage inventory.</p>
+     <h4>In production</h4><p>More than 128 stores across all seven emirates have processed over AED 2.4 million through Matjar.</p>
+     <div class="tags"><span>Laravel</span><span>Next.js</span><span>Node.js</span><span>PostgreSQL</span></div>
+     <a href="https://matjar.online/" target="_blank" rel="noopener" class="button primary">Visit Matjar</a>
+    </template>
+   </article>
+   <article data-type="saas" id="sync" data-slug="synctoday">
+    <div class="cover appointment" aria-hidden="true"><div class="browser"><span></span><img src="assets/salon.webp" alt=""></div></div>
+    <div class="caption"><div><h3>SyncToday</h3><p>Scheduling &amp; bookings · SaaS</p></div><button class="button project-open" aria-label="View SyncToday case study">View project</button></div>
+    <template>
+     <p class="summary">Business hours and appointment booking for companies with more than one location.</p>
+     <h4>The challenge</h4><p>A salon may have several branches with different schedules. Customers need to see the right opening hours and available appointments on the website they’re already using.</p>
+     <h4>What I worked on</h4><p>I worked on the subscription platform and its booking flow. Each account can manage several projects, and each location has its own hours and scheduling rules.</p>
+     <img class="detail-photo" src="assets/booking.webp" alt="Appointment booking with available dates and times">
+     <h4>What customers can do</h4><p>Visitors can choose a service, date and time directly on the business’s site. Owners can add the widget to Webflow or Framer in one click, or paste a snippet into a custom site.</p>
+     <a href="https://synctoday.app/" target="_blank" rel="noopener" class="button primary">Visit SyncToday</a>
+    </template>
+   </article>
+   <article data-type="mobile commerce" id="pos" data-slug="matjar-pos">
+    <div class="cover counter" aria-hidden="true"><img src="assets/pos-phone-mobile.png" loading="lazy" alt=""><img src="assets/sales-analytics.png" loading="lazy" alt=""></div>
+    <div class="caption"><div><h3>Matjar POS</h3><p>Point of sale · Mobile app</p></div><button class="button project-open" aria-label="View Matjar POS case study">View project</button></div>
+    <template>
+     <p class="summary">A mobile point of sale for merchants who sell both online and at the counter.</p>
+     <h4>The challenge</h4><p>When a shop sells an item in person, the online store needs to know. Separate systems make it easy to lose track of sales and availability.</p>
+     <h4>What I worked on</h4><p>The Flutter app uses the same REST API as Matjar’s web platform. Firebase handles sign-in, real-time updates and push notifications.</p>
+     <h4>At the counter</h4><p>Merchants can check a day’s sales and orders on their phones, with the counter and online store working from the same data.</p>
+     <div class="tags"><span>Flutter</span><span>Firebase</span><span>REST API</span></div>
+     <a href="https://matjar.online/" target="_blank" rel="noopener" class="button primary">Visit Matjar</a>
+    </template>
+   </article>
+   <article data-type="commerce saas" id="nazmart" data-slug="nazmart">
+    <div class="cover themes" aria-hidden="true"><div class="browser"><span></span><img src="assets/h31775473789.png" loading="lazy" alt=""></div></div>
+    <div class="caption"><div><h3>Nazmart</h3><p>No-code store builder · SaaS</p></div><button class="button project-open" aria-label="View Nazmart case study">View project</button></div>
+    <template>
+     <p class="summary">An online store builder that lets merchants design their own shops without writing code.</p>
+     <h4>The challenge</h4><p>Every merchant needs a distinct storefront, catalog and checkout. Maintaining a separate version of the software for each store would make updates slow.</p>
+     <h4>What I worked on</h4><p>I worked on a shared Laravel platform with a drag-and-drop Vue page builder and a MySQL inventory system that tracks individual product variants.</p>
+     <img class="detail-photo" src="assets/fashion.jpg" alt="A fashion storefront built with a Nazmart theme">
+     <h4>What merchants get</h4><p>Stores can run independently on one codebase, with support for more than 20 payment gateways and 200 languages.</p>
+     <div class="tags"><span>Laravel</span><span>Vue.js</span><span>MySQL</span></div>
+     <a href="https://nazmart.net/" target="_blank" rel="noopener" class="button primary">Visit Nazmart</a>
+    </template>
+   </article>
+  </div>
+ </section>
+</main>
+<dialog id="viewer" aria-labelledby="viewer-title" aria-describedby="viewer-description">
+ <div class="viewer-surface">
+  <div class="dialog-head wrap">
+   <div class="row"><svg aria-hidden="true"><use href="#grid"/></svg><span id="collection"></span></div>
+   <div class="viewer-actions">
+    <button id="previous" aria-label="Previous item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button>
+    <span id="viewer-count"></span>
+    <button id="next" aria-label="Next item"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button>
+   </div>
+   <button class="close" aria-label="Close preview" autofocus><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="viewer-body wrap">
+   <div id="viewer-image" class="viewer-art" aria-hidden="true"></div>
+   <div class="viewer-info">
+    <div aria-live="polite" aria-atomic="true">
+     <p class="kind" id="viewer-kind"></p>
+     <h2 id="viewer-title"></h2>
+     <p id="viewer-description" class="viewer-description"></p>
+    </div>
+    <div class="preview-links"><a id="full-details" class="button primary">View full details</a><a id="visit" target="_blank" rel="noopener" hidden></a></div>
+   </div>
+  </div>
+ </div>
+</dialog>
+<footer class="wrap">
+ <a class="logo" href="index.html"><img src="assets/mark.svg" alt="" width="26" height="32">DevSuzon</a>
+ <small>© 2026 Mazharul Islam Suzon</small>
+ <div class="row"><a href="https://www.linkedin.com/in/mazharul-islam-sujon-12921a147/" rel="noopener" target="_blank">LinkedIn</a><a href="https://www.instagram.com/suzon.official" rel="noopener" target="_blank">Instagram</a><a href="#top">Back to top</a></div>
+</footer>
+</body></html>
