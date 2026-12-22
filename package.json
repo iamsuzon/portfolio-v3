@@ -1,0 +1,42 @@
+{
+  "name": "devsuzon-portfolio",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "setup:local": "node scripts/local/setup.ts",
+    "dev": "node scripts/local/dev.ts",
+    "db:status": "node scripts/local/status.ts",
+    "db:stop": "node scripts/local/stop.ts",
+    "artwork": "node scripts/artwork/build.ts",
+    "lint": "eslint .",
+    "typecheck": "next typegen && tsc --noEmit",
+    "test": "vitest run --project unit",
+    "test:integration": "node scripts/local/test-integration.ts",
+    "test:e2e": "node scripts/local/test-e2e.ts",
+    "build": "next build",
+    "start": "node scripts/local/start.ts"
+  },
+  "dependencies": {
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "server-only": "^0.0.1"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.3",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "typescript": "6.0",
+    "vitest": "^5.1.2"
+  }
+}

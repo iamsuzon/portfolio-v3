@@ -1,38 +1,86 @@
-# DevSuzon
+# DevSuzon portfolio
 
-Edit the portfolio in public/ and the project page generators in scripts/. The build embeds assets, the contact service and the admin pages in one Worker. Use Node 24. Only the tests need npm packages.
+A Next.js App Router application in TypeScript. Public pages are pre-rendered or server-rendered React. The contact form and the private admin area use Supabase over HTTPS.
+
+## Run it locally
+
+You need Node 24 and npm. You do not need Docker, the Supabase CLI or any hosted account.
 
 ```sh
-node scripts/build-site.mjs
-node scripts/validate-artifact.mjs
-npm ci --prefix tests
-node tests/auth.mjs
-node tests/contact.mjs
-node tests/gmail.mjs
+npm ci
+npm run setup:local
+npm run dev
 ```
 
-Tests run the migration against in-memory PostgreSQL and simulate Google Apps Script locally. They send no email. Package .openai/hosting.json, dist/server/index.js and drizzle/ from the repository root. The D1 binding and migration history remain for the pre-migration data. The Worker reads and writes only Supabase.
+- Site: <http://localhost:3000>
+- Admin: <http://localhost:3000/admin>
+- Login: the generated email and password are in `.local/admin-login.txt`
+
+Use `localhost`, not `127.0.0.1`. The session cookie is `Secure`, and Chromium and Firefox accept that over plain HTTP only on localhost. Safari does not, so use another browser for local admin work.
+
+## Commands
+
+| Command | What it does |
+| --- | --- |
+| `npm run setup:local` | Creates local secrets, `.env.local`, the database and the admin login. Running it again changes nothing. |
+| `npm run dev` | Starts or reuses the local database, then runs Next.js with hot reload on port 3000. |
+| `npm run db:status` / `npm run db:stop` | Shows or stops the local database. Data stays in `.local/data`. |
+| `npm run lint` / `npm run typecheck` | Static checks. |
+| `npm test` | Unit and contract tests, fully offline. |
+| `npm run test:integration` | The server code over HTTP against a temporary local backend. |
+| `npm run test:e2e` | Builds the app and runs Playwright against it. Run `npx playwright install chromium webkit` once first. |
+| `npm run build` / `npm start` | Builds and serves the optimized app on port 3000. |
+| `npm run artwork` | Regenerates the concept studies in `public/assets/studies/`. |
+
+`npm run test:e2e -- --skip-build --project=admin` reuses the last test build and runs one project.
+
+The database keeps running after you stop `npm run dev`. Use `npm run db:stop` when you are finished.
+
+## Local and hosted configuration
+
+Locally, `scripts/local/backend.ts` stands in for Supabase. It runs PostgreSQL (PGlite) in a Node process bound to 127.0.0.1:54390, applies the real migration with a random key, and answers the Auth and RPC calls the app makes. It is not Supabase itself: hosted Auth settings, network rules and rate limits only exist in the hosted project.
+
+The app and every local command reject a `SUPABASE_URL` that is not a loopback address, before sending anything. A remote address is accepted only by a production build with `VERCEL=1` or `DEPLOYMENT_TARGET=hosted`. For that reason, do not run `vercel env pull` into `.env.local`.
+
+Google delivery is simulated locally and nothing is sent. On `/admin/google`, connect one of these made-up addresses to try each outcome:
+
+| Web app URL | Result |
+| --- | --- |
+| `https://script.google.com/macros/s/simulated-ok-deployment/exec` | Accepted |
+| `https://script.google.com/macros/s/simulated-flaky-deployment/exec` | Fails once, then accepted on the retry |
+| `https://script.google.com/macros/s/simulated-reject-deployment/exec` | Rejected |
+
+`.env.example` describes every setting. See [docs/deployment.md](docs/deployment.md) for Vercel.
+
+## Where things are
+
+| Path | Contents |
+| --- | --- |
+| `src/data/portfolio.ts` | All projects and concepts. Pages, filters, metadata and next links come from it. |
+| `src/data/slugs.ts` | The order of the items and the source of the legacy redirects. |
+| `src/app/(site)/`, `src/app/admin/` | Public and private routes. |
+| `src/components/` | Sections, gallery, image viewer, page transitions and admin views. |
+| `src/lib/server/` | Validation, database access, authentication and Google delivery. Server only. |
+| `src/proxy.ts` | Admin security headers, routing of admin form posts, and the retired `/inbox` routes. |
+| `scripts/artwork/` | Source of the concept illustrations. |
+| `supabase/`, `google/Code.gs` | The database migration and the Apps Script shown on `/admin/google`. |
+
+To add a concept or project, add its slug to `src/data/slugs.ts`, its content to `src/data/portfolio.ts`, and, for a concept, its drawings to `scripts/artwork/views.ts`. Then run `npm run artwork`.
 
 ## Administration
 
-Visit /admin/login and enter the existing Supabase administrator’s email and password. The Worker ignores Sites identity headers. Sites audience settings still control who can reach the portfolio and login page. The retired /inbox and /inbox/gmail routes return 404 for everyone.
+There is no signup. An administrator needs the user ID pinned in the private `admin` setting, a confirmed email equal to `INBOX_OWNER_EMAIL`, and `devsuzon_admin: true` in `app_metadata`. One session is active at a time, for up to an hour. A new sign-in replaces it.
 
-There is no public enrollment. The devsuzon-enroll function is retired. Admin access requires the Supabase user ID pinned in the private admin setting, a verified email matching INBOX_OWNER_EMAIL and the server-managed devsuzon_admin flag in app_metadata. Missing configuration denies access. Manage the existing account through Supabase Auth.
+To revoke access by hand, remove `session` and `until` from the `admin` setting and keep `id`. Do not delete the setting to reset a password. Use Supabase Auth for that.
 
-Supabase Auth handles password sign-in. Only the access token goes in a Secure, HttpOnly cookie. The admin setting in Supabase stores the enrolled user ID, active token fingerprint and expiry. Each protected request checks the active session and current Supabase user, including confirmed email and server-assigned role. One active admin session lasts up to an hour. A fresh sign-in replaces the previous session. Sign out removes the session fingerprint and requests local logout from Supabase Auth. To revoke portfolio access manually, clear the session and until fields while preserving the admin ID. Never delete the admin setting to reset a password. Manage the existing account through Supabase Auth.
+An inquiry is saved before any notification is attempted, so a delivery failure never loses a message.
 
-Use /admin/form to pause inquiries or change the contact copy, topic choices and message limit. The homepage and POST /api/contact both load the saved configuration. If the database is unavailable, the homepage still renders and offers other contact options. New inquiries are saved before the Worker schedules optional notifications.
+## Troubleshooting
 
-## Supabase
+- **"SUPABASE_URL must be a loopback address"**: a hosted value is in your shell, `.env` or `.env.local`. Remove it.
+- **"was not written by this tool"**: move your own `.env.local` away and run setup again.
+- **Port 3000 or 54390 is in use**: the commands never stop other programs. Free the port and retry.
+- **Forgotten local password**: it is in `.local/admin-login.txt`.
+- **Start with an empty database**: `npm run db:stop`, delete `.local/data`, then `npm run setup:local`.
 
-The Worker uses SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY and SUPABASE_WORKER_KEY from Sites runtime settings. Keep the Worker key private. For a fresh project, provision a random 32-byte key encoded as text. Substitute its lowercase SHA-256 hex fingerprint (hash the exact stored text) for __KEY_DIGEST__ in supabase/migrations/001_portfolio.sql in memory before applying it once. The production migration has already been applied.
-
-Keep the devsuzon schema outside the Data API exposed schemas. The public devsuzon_api function and row-level policies check the Worker key. The browser never connects to the database. The import operation was used once to preserve the old inquiry IDs and Google pairing. Do not repeat it during ordinary builds.
-
-## Google Apps Script
-
-Visit /admin/google to pause, resume, test, replace or disconnect forwarding. The page provides the script and an owner-specific key. Keep the key in Script Properties and the Apps Script project private. The web app must run as its owner and allow requests from Anyone so the Worker can send signed requests. The script checks the signature and timestamp before forwarding to the fixed owner address. MailApp only sends email.
-
-Sites holds GMAIL_SIGNING_SECRET as a runtime secret. Changing this secret or INBOX_OWNER_EMAIL requires updating Script Properties and reconnecting. If the owner changes, also replace the script with the version generated for that owner. To update google/Code.gs on Google, save the new script and publish a new version of the same deployment.
-
-Pairing stores a deployment ID after a signed acknowledgment. Only new inquiries trigger forwarding. A transient failure gets one retry with the same ID. Inquiries stay in /admin even if Google rejects a send or its quota is exhausted. An acknowledgment confirms Google accepted the request. Inbox placement is unverified.
+The original static site and Worker are on the `legacy/worker-site` branch, which exists only in this clone until you push it.
