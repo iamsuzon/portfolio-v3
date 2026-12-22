@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" font-family="Arial,sans-serif">
+<rect x="0" y="0" width="720" height="510" rx="0" fill="#c4d7de"/><rect x="42" y="40" width="636" height="430" rx="24" fill="#f5faf9"/>
+<text x="88" y="105" text-anchor="start" font-size="29" font-weight="700" fill="#122e36">Roam</text><circle cx="600" cy="95" r="4" fill="#286479"/><circle cx="614" cy="95" r="4" fill="#286479"/><circle cx="628" cy="95" r="4" fill="#286479"/>
+<text x="88" y="177" text-anchor="start" font-size="39" font-weight="700" fill="#122e36">Alpine traverse</text><text x="88" y="222" text-anchor="start" font-size="23" font-weight="500" fill="#122e36">3 days     /     24 km     /     1,650 m gain</text><path d="M88 380 189 289 254 329 381 246 490 334 551 294 632 382V420H88Z" fill="#a9c7d0"/><path d="M88 377 238 344 322 382 467 304 632 390V420H88Z" fill="#406673"/><path d="M88 377 238 344 322 382 467 304 632 390" stroke="#122e36" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

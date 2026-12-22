@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="510" viewBox="0 0 720 510" font-family="Arial,sans-serif">
+<rect x="0" y="0" width="720" height="510" rx="0" fill="#d7d6d2"/><rect x="42" y="40" width="636" height="430" rx="24" fill="#f9f8f5"/>
+<text x="88" y="105" text-anchor="start" font-size="29" font-weight="700" fill="#141414">Still Studio</text><circle cx="600" cy="95" r="4" fill="#474742"/><circle cx="614" cy="95" r="4" fill="#474742"/><circle cx="628" cy="95" r="4" fill="#474742"/>
+<text x="88" y="177" text-anchor="start" font-size="39" font-weight="700" fill="#141414">Courtyard plan</text><path d="M166 217H554V418H166Z M166 281H554 M166 353H554 M293 217V418 M427 217V418" stroke="#141414" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" fill="none"/><rect x="300" y="288" width="120" height="58" rx="0" fill="#c8ccbb"/><circle cx="361" cy="316" r="20" fill="#868f78"/><path d="M200 240h60v19h-60z M477 384h38" stroke="#141414" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

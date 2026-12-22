@@ -1,2 +1,22 @@
+# Dependencies and build output
+node_modules/
 dist/
-tests/node_modules/
+.next*/
+next-env.d.ts
+*.tsbuildinfo
+
+# Credentials and local runtime state. Never commit these.
+.env*
+!.env.example
+.dev.vars*
+.local/
+.vercel/
+
+# Test reports
+test-results/
+playwright-report/
+blob-report/
+coverage/
+
+# OS files
+.DS_Store
