@@ -22,7 +22,8 @@ export const viewport: Viewport = { themeColor: '#ffffff', colorScheme: 'light' 
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
-    <html lang="en" data-scroll-behavior="smooth" className={inter.variable}>
+    // Browser extensions add attributes to <html> before React loads. This covers this element only, not its children.
+    <html lang="en" data-scroll-behavior="smooth" className={inter.variable} suppressHydrationWarning>
       <body id="top">{children}</body>
     </html>
   );
