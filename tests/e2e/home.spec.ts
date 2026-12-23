@@ -151,3 +151,58 @@ test('a message draft survives visiting a project and an unreachable service', a
   await expect.poll(() => ids.length).toBe(3);
   expect(ids[2]).not.toBe(ids[0]);
 });
+
+test('the green light switches the whole page through TV static and back', async ({ page }) => {
+  await page.goto('/');
+  const light = page.getByRole('button', { name: '64-bit mode' });
+  const tip = page.getByRole('tooltip');
+  const signal = page.locator('.tv-static');
+  const heading = page.locator('#experience-heading');
+  const originalFont = await heading.evaluate(node => getComputedStyle(node).fontFamily);
+  await page.fill('#message', 'Keep this draft');
+  await page.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+  await expect(tip).toBeHidden();
+  await light.hover();
+  await expect(tip).toHaveText("Don't Press");
+  await expect(light).toHaveAttribute('aria-pressed', 'false');
+
+  for (const enabled of [true, false]) {
+    await light.click();
+    await expect(signal).toBeVisible();
+    await expect(tip).toBeHidden();
+    expect(await signal.boundingBox()).toEqual({ x: 0, y: 0, ...page.viewportSize() });
+    // A second press during the glitch must not queue another switch.
+    await page.keyboard.press('Enter');
+    await expect(signal).toHaveCount(0);
+    await expect(light).toHaveAttribute('aria-pressed', String(enabled));
+    await expect(heading).toHaveCSS('font-family', enabled ? /Jersey 10/ : originalFont);
+    await expect(page.locator('#message')).toHaveValue('Keep this draft');
+  }
+  await expect(page.locator('.computer-sprite')).toHaveCount(0);
+});
+
+test('keyboard access to retro mode respects reduced motion and persists across public navigation', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const light = page.getByRole('button', { name: '64-bit mode' });
+  await page.getByRole('button', { name: 'Play introduction' }).focus();
+  await page.keyboard.press('Tab');
+  await expect(light).toBeFocused();
+  await expect(page.getByRole('tooltip')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('tooltip')).toBeHidden();
+  await page.keyboard.press('Space');
+  await expect(page.locator('.tv-static')).toHaveCount(0);
+  await expect(page.locator('.computer-sprite')).toBeVisible();
+  await expect(page.locator('.monitor video')).toHaveJSProperty('paused', true);
+  await page.locator('.piece[data-slug="forma"]').click();
+  await page.click('#full-details');
+  await expect(page).toHaveURL('/work/forma');
+  await expect(page.locator('h1')).toHaveCSS('font-family', /Jersey 10/);
+  await page.goBack();
+  await expect(page.locator('#viewer')).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(light).toHaveAttribute('aria-pressed', 'true');
+  await light.press('Enter');
+  await expect(light).toHaveAttribute('aria-pressed', 'false');
+});

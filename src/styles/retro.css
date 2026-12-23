@@ -1,0 +1,140 @@
+/* The LED is centred at (266, 740) in the 1254px computer artwork. */
+.power-light {
+  position:absolute;left:21.21%;top:59.01%;translate:-50% -50%;
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+  -webkit-tap-highlight-color:transparent;
+}
+.power-light::before {
+  content:"";width:11px;height:11px;border-radius:50%;background:#beff76;
+  box-shadow:0 0 4px 3px #6bff35,0 0 13px 5px #3cff62;opacity:0;
+}
+.power-light:focus-visible {outline:2px dashed white;outline-offset:-6px}
+#power-tip {
+  visibility:hidden;position:absolute;bottom:100%;left:50%;transform:translateX(-50%);
+  pointer-events:none;white-space:nowrap;background:#11152b;color:white;
+  font:650 14px/1.3 var(--font-inter),sans-serif;letter-spacing:-.02em;
+  padding:7px 12px;border-radius:7px;box-shadow:0 3px 10px #0b173533;
+}
+#power-tip::after {
+  content:"";position:absolute;left:50%;top:100%;margin-left:-6px;
+  border:6px solid transparent;border-top-color:#11152b;
+}
+.power-light:focus-visible #power-tip {visibility:visible}
+.power-light:focus-visible::before {opacity:1}
+@media(hover:hover) {
+  .power-light:hover #power-tip {visibility:visible}
+  .power-light:hover::before {opacity:1}
+}
+.tv-static {
+  position:fixed;inset:0;width:100%;height:100%;z-index:100;opacity:0;
+  image-rendering:pixelated;background:#13172c;cursor:wait;touch-action:none;
+}
+
+/* Cartridge mode. Only the public layout can enable this palette. */
+:root[data-retro] {
+  --pixel:"Jersey 10",monospace;
+  --ink:#161b49;--blue:#273fd5;--sub:#31375e;--line:#202551;
+  --bg:#fff9e8;--surface:#d8f1ff;--tint:#ffea82;--gold:#ffdf52;
+  --edge:3px solid var(--ink);--depth:4px 4px 0 var(--ink);
+  --sky:url(/assets/retro-horizon.svg) center bottom / clamp(760px,80vw,1300px) auto repeat-x,
+        url(/assets/retro-clouds.svg) center top / 960px auto repeat,
+        linear-gradient(#70c3ff,#bdf3ff 65%,#fff4c2);
+  letter-spacing:0;
+}
+[data-retro] {
+  & body {background-image:radial-gradient(#b789520f 1px,transparent 1px);background-size:5px 5px}
+  & :is(.logo,h1,h2,h3,h4,dd,summary,.piece strong,.company-mark,.more-work a) {
+    font-family:var(--pixel);font-weight:400;letter-spacing:0;line-height:1;
+  }
+  & header {border-bottom:var(--edge);box-shadow:0 3px 0 #161b4930}
+  & .bar {border:0;padding-block:18px}
+  & .logo {font-size:2.25rem}
+  & nav a {font:400 clamp(1.18rem,1.72vw,1.6rem)/1 var(--pixel);letter-spacing:.01em}
+  & :is(.button,.filters button,.dialog-head button),& #gallery-filter,& #lightbox button {
+    border:var(--edge);border-radius:0;box-shadow:inset -3px -3px #161b4926,inset 3px 3px #ffffff75,3px 3px var(--ink);
+    background-color:#fffef6;color:var(--ink);font-weight:750;letter-spacing:-.025em;
+  }
+  & :is(.button.primary,.filters button[aria-pressed=true]) {background:var(--gold)}
+  & :is(.button,.filters button,#gallery-filter):hover {background:#ff96bc;color:var(--ink);transform:none}
+  & :is(.button,.filters button):active {translate:2px 2px;box-shadow:1px 1px var(--ink)}
+  & .hero {
+    width:100%;padding-inline:max(6%,(100% - 1220px)/2);background:var(--sky);
+    padding-bottom:clamp(90px,9vw,152px);
+  }
+  & .availability {
+    font:400 1.4rem/1 var(--pixel);letter-spacing:.015em;background:var(--bg);
+    padding:4px 12px;border:2px solid var(--ink);box-shadow:3px 3px var(--ink);
+  }
+  & .availability::before {border-radius:0;background:#45ec84;box-shadow:0 0 0 2px var(--ink)}
+  & .intro h1,& .contact h2 {
+    color:#fffef1;line-height:.86;letter-spacing:0;paint-order:stroke fill;
+    -webkit-text-stroke:.067em var(--ink);text-shadow:.045em .055em var(--ink);
+  }
+  & .intro h1 {font-size:min(9.25vw,8rem);margin:.15em 0 .18em;line-height:.8}
+  & .intro h1 span {color:var(--gold)}
+  & .intro p,& .contact p {color:var(--ink);font-weight:560;text-shadow:1px 1px #ffffff80}
+  & .computer {mix-blend-mode:normal}
+  & .computer::before,& .computer::after {
+    content:"";position:absolute;width:6%;aspect-ratio:1;background:var(--gold);
+    clip-path:polygon(40% 0,60% 0,60% 30%,70% 30%,70% 40%,100% 40%,100% 60%,70% 60%,70% 70%,60% 70%,60% 100%,40% 100%,40% 70%,30% 70%,30% 60%,0 60%,0 40%,30% 40%,30% 30%,40% 30%);
+  }
+  & .computer::before {left:4%;top:26%}
+  & .computer::after {right:5%;top:49%;width:4%;background:white}
+  & .computer:has(.computer-sprite:not([hidden]))>img {visibility:hidden}
+  & .computer-sprite {position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  & .monitor::after {background:repeating-linear-gradient(#0f164922 0 2px,transparent 2px 4px)}
+  & .power-light::before {border-radius:0;opacity:1;box-shadow:0 0 0 2px #178b45,0 0 10px 3px #62ff67}
+  & #power-tip {font:400 1.35rem/1 var(--pixel);border-radius:0;color:var(--gold)}
+  & .impact {
+    width:100%;padding-inline:max(5%,(100% - 1220px)/2);padding-block:28px;
+    color:var(--gold);background:var(--ink);border-block:4px solid var(--ink);
+  }
+  & .impact div+div {border-color:#636996}
+  & .impact dt {color:#fff9e8}
+  & .impact dd {font-size:clamp(2.2rem,3.6vw,3.5rem);text-shadow:3px 3px #080929}
+  & dd small {font-weight:400;letter-spacing:0}
+  & dd span:not([data-count]) {color:#53edaa}
+  & h2 {font-size:clamp(3.15rem,5.2vw,5rem);text-shadow:3px 3px #ffcc60}
+  & :is(h3,.piece strong,.timeline-head h3,.offerings h3,.about h3,summary) {font-size:clamp(1.7rem,2.4vw,2.25rem)}
+  & :is(.cover,.piece .mockup,.about figure img,.company-mark,.profile img,.screens figure a,form) {
+    border-radius:0;border:var(--edge);box-shadow:var(--depth);
+  }
+  & .piece {border-radius:0}
+  & .piece:is(:hover,:focus-visible) .mockup {box-shadow:4px 8px var(--ink)}
+  & :is(.services,.contact) {border-block:var(--edge)}
+  & .services {background:var(--surface) url(/assets/retro-clouds.svg) center / 940px auto}
+  & .offerings>div {background:var(--bg);border:var(--edge);padding:20px;box-shadow:var(--depth)}
+  & :is(.tags span,.timeline-head span,.about figcaption,input,textarea,select) {
+    border:2px solid var(--ink);border-radius:0;background-color:#fffef6;
+  }
+  & .timeline-line {width:4px;background:repeating-linear-gradient(var(--ink) 0 7px,transparent 7px 12px)}
+  & .timeline ul {list-style:square}
+  & .timeline ul li::marker {color:var(--blue)}
+  & .faq details {border-bottom:2px dashed var(--ink)}
+  & .faq summary {font-size:clamp(1.55rem,2.12vw,2rem)}
+  & .contact {background:var(--sky);padding-bottom:6vw}
+  & .contact h2 {font-size:clamp(3.9rem,7.3vw,6.6rem)}
+  & form,& .viewer-surface,& .dialog-head {background:var(--bg)}
+  & :is(input,select,textarea) {box-shadow:inset 3px 3px #161b491a}
+  & .dialog-head {border-bottom:var(--edge)}
+  & footer {border-top:0}
+}
+@media(max-width:1000px) {
+  [data-retro] .hero {padding-inline:4.5%}
+  [data-retro] .logo {font-size:1.78rem}
+  [data-retro] .button {padding-inline:1em}
+}
+@media(max-width:800px) {
+  [data-retro] .hero {padding-inline:5%}
+  [data-retro] .bar {padding-block:14px}
+  [data-retro] .intro .button {padding-inline:.8em}
+  [data-retro] .contact {padding-bottom:90px}
+}
+@media(max-width:680px) {
+  [data-retro] .intro h1 {font-size:min(18vw,6.5rem)}
+  [data-retro] .hero {padding-bottom:42px}
+  [data-retro] .impact dd {font-size:clamp(1.7rem,8.3vw,2.45rem)}
+  [data-retro] .logo {font-size:1.65rem}
+  [data-retro] h2 {font-size:clamp(2.45rem,11vw,3.2rem)}
+  [data-retro] .contact h2 {font-size:15vw}
+}
