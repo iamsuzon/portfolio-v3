@@ -4,6 +4,7 @@
 import { usePathname } from 'next/navigation';
 import { type ReactNode, useEffect } from 'react';
 import { reducedMotionQuery } from '@/hooks/dom';
+import { smoothScroll } from '@/hooks/smooth-scroll';
 
 function magnetButtons() {
   const root = document.documentElement;
@@ -79,6 +80,16 @@ function revealSections() {
   if (reduced.matches || !window.IntersectionObserver || !Element.prototype.animate) return () => {};
   const waiting = new WeakSet<Element>();
   const running = new Map<Element, Animation>();
+
+  function reveal(target: Element, transform: string, delay: number, duration = 520) {
+    const animation = target.animate([
+      { opacity: 0, transform },
+      { opacity: 1, transform: 'none' },
+    ], { duration, delay, easing: 'cubic-bezier(.22,.75,.2,1)', fill: 'backwards' });
+    running.set(target, animation);
+    animation.onfinish = () => running.delete(target);
+  }
+
   const observer = new IntersectionObserver(entries => {
     const groups = new Map<Element | null, number>();
     for (const { target, isIntersecting, boundingClientRect } of entries) {
@@ -92,15 +103,17 @@ function revealSections() {
       const group = target.parentElement;
       const index = groups.get(group) || 0;
       groups.set(group, index + 1);
-      const animation = target.animate([
-        { opacity: 0, transform: 'translateY(22px)' },
-        { opacity: 1, transform: 'translateY(0)' },
-      ], {
-        duration: 520, delay: Math.min(index, 3) * 55,
-        easing: 'cubic-bezier(.22,.75,.2,1)', fill: 'backwards',
-      });
-      running.set(target, animation);
-      animation.onfinish = () => running.delete(target);
+      if (target.matches('.timeline > li')) {
+        const delay = Math.min(index, 3) * 100;
+        const mark = target.querySelector('.company-mark');
+        const details = target.querySelector('.timeline-details');
+        const line = target.querySelector('.timeline-line');
+        if (mark) reveal(mark, 'scale(.86)', delay, 400);
+        if (details) reveal(details, 'translateY(14px)', delay + 45);
+        if (line) reveal(line, 'scaleY(0)', delay + 90, 580);
+      } else {
+        reveal(target, 'translateY(22px)', Math.min(index, 3) * 55);
+      }
     }
   }, { rootMargin: '0px 0px 20px 0px' });
 
@@ -108,6 +121,7 @@ function revealSections() {
     const targets = document.querySelectorAll(`
       .impact > div, .section-head, .projects > article, #gallery-grid > .piece, .view-all,
       .services h2, .offerings > div, .about > figure, .about > div > *,
+      .experience-intro > *, .timeline > li,
       .faq > h2, .faq details, .contact-grid > div > *, .contact-grid > form,
       .story > h2, .story > div > *, .screens > h2, .screens figure, .more-work, body > footer
     `);
@@ -153,9 +167,11 @@ function revealSections() {
 export function PageEffects(): ReactNode {
   const pathname = usePathname();
   useEffect(() => {
+    const stopScroll = smoothScroll();
     const stopButtons = magnetButtons();
     const stopReveals = revealSections();
     return () => {
+      stopScroll();
       stopButtons();
       stopReveals();
     };

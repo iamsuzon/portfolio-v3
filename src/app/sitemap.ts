@@ -1,7 +1,10 @@
 import type { MetadataRoute } from 'next';
 import { siteUrl } from '@/data/site';
-import { workSlugs } from '@/data/slugs';
+import { publishedWork } from '@/lib/server/work';
 
-export default function sitemap(): MetadataRoute.Sitemap {
-  return ['/', '/work', ...workSlugs.map(slug => `/work/${slug}`)].map(path => ({ url: siteUrl + path }));
+export const dynamic = 'force-dynamic';
+
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+  const items = await publishedWork();
+  return ['/', '/work', ...items.map(item => `/work/${item.slug}`)].map(path => ({ url: siteUrl + path }));
 }

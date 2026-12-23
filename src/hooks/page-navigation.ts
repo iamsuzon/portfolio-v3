@@ -232,7 +232,14 @@ export function createPageNavigation(router: Router, initialPath: string) {
       }
       markEntry();
       const top = positions.get(entry);
-      if (top !== undefined) window.scrollTo({ top, behavior: 'instant' });
+      if (top !== undefined) {
+        window.scrollTo({ top, behavior: 'instant' });
+        // Back can interrupt a smooth fragment jump with a scroll frame still queued.
+        const token = sequence;
+        requestAnimationFrame(() => {
+          if (sequence === token && scrollY !== top) window.scrollTo({ top, behavior: 'instant' });
+        });
+      }
       return;
     }
     if (!event.state) {

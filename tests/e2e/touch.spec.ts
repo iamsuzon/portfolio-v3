@@ -59,3 +59,14 @@ test('pinch, tap and swipe in the image viewer', async ({ page }) => {
   await page.locator('#zoom-reset').tap();
   await expect(page.locator('#zoom-reset')).toHaveText('100%');
 });
+
+test('experience is reachable by touch and offers a downloadable résumé', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('#menu').tap();
+  await page.getByRole('navigation', { name: 'Main' }).getByText('Experience').tap();
+  const timeline = page.locator('#experience');
+  await expect(timeline).toBeInViewport();
+  await expect(timeline.locator('ol > li')).toHaveCount(3);
+  await expect(timeline.getByRole('link', { name: 'Download résumé' })).toHaveAttribute('href', '/api/resume');
+  expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
+});

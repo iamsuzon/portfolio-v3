@@ -4,6 +4,10 @@ import { AdminLogo } from './AdminLogo';
 
 const sections: [AdminPath, string, string][] = [
   ['/admin', 'Inquiries', 'M3 13l3-9h12l3 9v7H3z M3 13h5l2 3h4l2-3h5'],
+  ['/admin/projects', 'Projects', 'M3 6h6l2 2h10v12H3z M3 10h18'],
+  ['/admin/gallery', 'Gallery', 'M3 4h18v16H3z M3 17l6-6 4 4 3-3 5 5 M16 8h.1'],
+  ['/admin/about', 'Behind the code', 'M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM4 21a8 7 0 0 1 16 0H4Z'],
+  ['/admin/experience', 'Experience', 'M3 7h18v14H3z M8 7V3h8v4 M3 12l9 2 9-2 M12 12v4'],
   ['/admin/form', 'Contact form', 'M5 3h14v18H5z M9 8h6M9 12h6M9 16h3'],
   ['/admin/google', 'Google notifications', 'M3 5h18v14H3z M3 6l9 7 9-7'],
 ];

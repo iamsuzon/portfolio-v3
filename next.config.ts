@@ -13,7 +13,10 @@ const config: NextConfig = {
   // Serve the original artwork byte for byte.
   images: { unoptimized: true },
   // The admin page shows the Apps Script source, so ship it with the server bundle.
-  outputFileTracingIncludes: { '/admin/google': ['./google/Code.gs'] },
+  outputFileTracingIncludes: {
+    '/admin/google': ['./google/Code.gs'],
+    '/api/resume': ['./output/pdf/mazharul-islam-suzon.pdf'],
+  },
   async headers() {
     return [
       { source: '/:path*', headers: [{ key: 'X-Content-Type-Options', value: 'nosniff' }] },

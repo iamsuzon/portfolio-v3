@@ -1,11 +1,12 @@
 // Only the previously enrolled Supabase administrator can sign in.
 // Only the short-lived access token is kept in an HttpOnly cookie.
 import 'server-only';
+import { isWorkPath, type WorkPath } from '@/data/work-management';
 import { database } from './database';
 import type { AppEnv } from './env';
 import { failed, succeeded } from './http';
 
-export type AdminPath = '/admin' | '/admin/form' | '/admin/google';
+export type AdminPath = WorkPath | '/admin' | '/admin/about' | '/admin/experience' | '/admin/form' | '/admin/google';
 export const sessionName = '__Host-devsuzon';
 const authPath = '/admin/login';
 
@@ -16,7 +17,7 @@ interface AuthUser {
 }
 
 export function safeSection(value: unknown): AdminPath {
-  return value === '/admin/form' || value === '/admin/google' ? value : '/admin';
+  return isWorkPath(value) || value === '/admin/about' || value === '/admin/experience' || value === '/admin/form' || value === '/admin/google' ? value : '/admin';
 }
 
 const sessionToken = (request: Request) => request.headers.get('cookie')?.split(';').map(part => part.trim())

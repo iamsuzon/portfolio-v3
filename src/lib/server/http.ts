@@ -22,11 +22,16 @@ export function sameOrigin(request: Request): boolean {
 
 /** Reads the body as text, or returns null as soon as it is known to exceed `max` bytes. */
 export async function readLimited(request: Request, max: number): Promise<string | null> {
+  const bytes = await readBytes(request, max);
+  return bytes && new TextDecoder().decode(bytes);
+}
+
+async function readBytes(request: Request, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
   if (Number(request.headers.get('content-length')) > max) return null;
-  if (!request.body) return '';
+  if (!request.body) return new Uint8Array();
   const reader = request.body.getReader();
-  const decoder = new TextDecoder();
-  let total = 0, body = '';
+  const chunks: Uint8Array[] = [];
+  let total = 0;
   while (true) {
     const { done, value } = await reader.read();
     if (done) break;
@@ -35,9 +40,22 @@ export async function readLimited(request: Request, max: number): Promise<string
       await reader.cancel();
       return null;
     }
-    body += decoder.decode(value, { stream: true });
+    chunks.push(value);
   }
-  return body + decoder.decode();
+  const bytes = new Uint8Array(total);
+  let offset = 0;
+  for (const chunk of chunks) { bytes.set(chunk, offset); offset += chunk.length; }
+  return bytes;
+}
+
+export async function readEditorForm(request: Request, error: (message: string, status?: number) => Response) {
+  const type = request.headers.get('content-type') ?? '';
+  if (!/^(multipart\/form-data|application\/x-www-form-urlencoded)(;|$)/i.test(type)) return error('Unsupported form.', 415);
+  const bytes = await readBytes(request, 4 * 1024 * 1024).catch(() => null);
+  if (!bytes) return error('Keep uploads below 4 MB per save.', 413);
+  const form = await new Response(bytes, { headers: { 'Content-Type': type } }).formData().catch(() => null);
+  if (!form) return error('Check your form and try again.');
+  return form;
 }
 
 export interface PageLink { href: string; label: string }

@@ -7,6 +7,36 @@ const still = (page: Page) => page.waitForFunction(() => new Promise<boolean>(re
   setTimeout(() => resolve(scrollY === y), 120);
 }));
 
+test('wheel input eases to the requested distance and yields to native controls', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.impact dd').first()).toHaveAttribute('aria-label', '128+');
+  const nativeWheel = (selector: string, options: Pick<WheelEventInit, 'deltaX' | 'ctrlKey'> = {}) => page.locator(selector).evaluate(
+    (element, init) => element.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 120, ...init })),
+    options,
+  );
+  await expect.poll(() => nativeWheel('body')).toBe(false);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(120);
+  const positions = await page.evaluate(async () => {
+    const tick = () => document.body.dispatchEvent(new WheelEvent('wheel', { bubbles: true, cancelable: true, deltaY: 150 }));
+    tick();
+    tick();
+    const samples = [scrollY];
+    for (let i = 0; i < 100 && scrollY < 420; i++) {
+      await new Promise(requestAnimationFrame);
+      samples.push(scrollY);
+    }
+    return samples;
+  });
+  expect(positions[0]).toBe(120);
+  expect(positions.some(y => y > 120 && y < 420)).toBe(true);
+  expect(positions.at(-1)).toBe(420);
+  expect(await nativeWheel('#message')).toBe(true);
+  expect(await nativeWheel('body', { ctrlKey: true })).toBe(true);
+  expect(await nativeWheel('body', { deltaX: 180 })).toBe(true);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await expect.poll(() => nativeWheel('body')).toBe(true);
+});
+
 for (const api of ['with', 'without'] as const) {
   test(`section links and Back work ${api} the Navigation API`, async ({ page }) => {
     if (api === 'without') await page.addInitScript(() => { Object.defineProperty(window, 'navigation', { value: undefined, configurable: true }); });

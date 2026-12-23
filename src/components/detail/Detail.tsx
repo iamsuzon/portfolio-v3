@@ -1,14 +1,13 @@
 import { Artwork } from '@/components/gallery/Artwork';
 import { LightboxProvider, LightboxTrigger } from '@/components/lightbox/Lightbox';
 import { TransitionLink } from '@/components/navigation/TransitionLink';
-import { type WorkItem, neighbors } from '@/data/portfolio';
+import type { WorkItem } from '@/data/portfolio';
 
-export function Detail({ item }: { item: WorkItem }) {
+export function Detail({ item, next, previous }: { item: WorkItem; next?: WorkItem; previous?: WorkItem }) {
   const concept = item.collection === 'concept';
-  const { next } = neighbors(item.slug);
   return (
     <LightboxProvider key={item.slug} item={item}>
-      <main id="main" className="wrap detail" data-project={item.slug}>
+      <main id="main" className="wrap detail" data-project={item.slug} data-previous={previous?.slug}>
         <section className="detail-hero">
           <div>
             <p className="kind">{concept ? `Concept · ${item.kind}` : item.kind}</p>
@@ -17,21 +16,21 @@ export function Detail({ item }: { item: WorkItem }) {
             {item.tags.length > 0 && <div className="tags">{item.tags.map(tag => <span key={tag}>{tag}</span>)}</div>}
             <div className="row">
               {item.visit && <a href={item.visit.href} target="_blank" rel="noopener" className="button primary">{item.visit.label}</a>}
-              <a className={concept ? 'button primary' : 'button'} href="#screens">{concept ? 'View designs' : 'View screens'}</a>
+              {item.screens.length > 0 && <a className={concept ? 'button primary' : 'button'} href="#screens">{concept ? 'View designs' : 'View screens'}</a>}
             </div>
           </div>
           <div className="detail-cover"><Artwork cover={item.cover} eager /><LightboxTrigger index={0} /></div>
         </section>
-        <section className="story">
+        {item.story.length > 0 && <section className="story">
           <h2>{concept ? 'Design story' : 'Project story'}<span>.</span></h2>
           <div>
-            {item.story.map(({ heading, body }) => [
-              <h3 key={heading}>{heading}</h3>,
-              <p key={body}>{body}</p>,
+            {item.story.map(({ heading, body }, index) => [
+              <h3 key={index + "-heading"}>{heading}</h3>,
+              <p key={index + "-body"}>{body}</p>,
             ])}
           </div>
-        </section>
-        <section id="screens" className="screens">
+        </section>}
+        {item.screens.length > 0 && <section id="screens" className="screens">
           <h2>{concept ? 'Design explorations' : 'Product screens'}<span>.</span></h2>
           <div>
             {item.screens.map((screen, index) => (
@@ -41,9 +40,9 @@ export function Detail({ item }: { item: WorkItem }) {
               </figure>
             ))}
           </div>
-        </section>
+        </section>}
         <div className="more-work">
-          <TransitionLink rel="next" href={`/work/${next.slug}`}><span>{concept ? 'Next concept' : 'Next project'}</span>{next.name}</TransitionLink>
+          {next ? <TransitionLink rel="next" href={`/work/${next.slug}`}><span>{concept ? 'Next concept' : 'Next project'}</span>{next.name}</TransitionLink> : <TransitionLink href="/work">All work</TransitionLink>}
           <TransitionLink className="button primary" href="/#contact">Discuss a project</TransitionLink>
         </div>
       </main>
