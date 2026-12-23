@@ -4,6 +4,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { reducedMotionQuery } from '@/hooks/dom';
 import { monitorSignal } from './monitor-signal';
+import { useRetroMode } from './RetroMode';
 
 // Keep the power-up sequence to one appearance per document, including Back navigation.
 let poweredUp = false;
@@ -14,11 +15,39 @@ function play(video: HTMLVideoElement) {
 }
 
 export function Computer() {
+  const { enabled, switching, toggle } = useRetroMode();
+  const [dismissed, setDismissed] = useState(false);
+  const artwork = useRef<HTMLImageElement>(null);
+  const sprite = useRef<HTMLCanvasElement>(null);
   const ref = useRef<HTMLVideoElement>(null);
   const screen = useRef<HTMLCanvasElement>(null);
   const manualPause = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [unavailable, setUnavailable] = useState(false);
+
+  useEffect(() => {
+    if (!enabled) return;
+    const image = artwork.current!;
+    const canvas = sprite.current!;
+    function draw() {
+      const ctx = canvas.getContext('2d');
+      if (!ctx || !image.naturalWidth) return;
+      const size = canvas.width;
+      ctx.drawImage(image, 0, 0, size, size);
+      const pixels = ctx.getImageData(0, 0, size, size);
+      const { data } = pixels;
+      // Key out the white backdrop and quantize the casing to a small palette.
+      for (let i = 0; i < data.length; i += 4) {
+        if (Math.min(data[i]!, data[i + 1]!, data[i + 2]!) > 231) data[i + 3] = 0;
+        else for (let c = i; c < i + 3; c++) data[c] = Math.round(data[c]! / 32) * 32;
+      }
+      ctx.putImageData(pixels, 0, 0);
+      canvas.hidden = false;
+    }
+    if (image.complete) draw();
+    else image.addEventListener('load', draw);
+    return () => image.removeEventListener('load', draw);
+  }, [enabled]);
 
   useEffect(() => {
     const video = ref.current!;
@@ -90,7 +119,8 @@ export function Computer() {
 
   return (
     <div className="computer">
-      <img src="/assets/computer.webp" width="1254" height="1254" fetchPriority="high" alt="A translucent cobalt-blue computer" />
+      <img ref={artwork} src="/assets/computer.webp" width="1254" height="1254" fetchPriority="high" alt="A translucent cobalt-blue computer" />
+      {enabled && <canvas ref={sprite} className="computer-sprite" width="144" height="144" hidden aria-hidden="true" />}
       <svg className="symbols" aria-hidden="true" focusable="false">
         <defs>
           {/* The curved glass in the original artwork, normalized to the screen box. */}
@@ -107,6 +137,13 @@ export function Computer() {
         {!unavailable && <button type="button" onClick={togglePlayback}
           aria-label={playing ? 'Pause introduction' : 'Play introduction'} />}
       </div>
+      <button type="button" className="power-light" aria-label="64-bit mode" aria-pressed={enabled}
+        aria-describedby="power-tip" aria-disabled={switching}
+        onPointerLeave={() => setDismissed(false)} onBlur={() => setDismissed(false)}
+        onKeyDown={event => { if (event.key === 'Escape') setDismissed(true); }}
+        onClick={() => { setDismissed(true); toggle(); }}>
+        <span id="power-tip" role="tooltip" hidden={dismissed || switching}>Don&apos;t Press</span>
+      </button>
     </div>
   );
 }

@@ -70,3 +70,16 @@ test('experience is reachable by touch and offers a downloadable résumé', asyn
   await expect(timeline.getByRole('link', { name: 'Download résumé' })).toHaveAttribute('href', '/api/resume');
   expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBe(0);
 });
+
+test('tapping the LED in the scaled monitor artwork toggles retro mode', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  const light = page.getByRole('button', { name: '64-bit mode' });
+  for (const enabled of [true, false]) {
+    await light.scrollIntoViewIfNeeded();
+    const box = (await page.locator('.computer').boundingBox())!;
+    await page.touchscreen.tap(box.x + box.width * 266 / 1254, box.y + box.height * 740 / 1254);
+    await expect(light).toHaveAttribute('aria-pressed', String(enabled));
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(page.viewportSize()!.width);
+  }
+});
