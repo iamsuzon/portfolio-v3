@@ -3,7 +3,10 @@ import { WorkBrowser } from '@/components/gallery/WorkBrowser';
 import { TransitionLink } from '@/components/navigation/TransitionLink';
 import { Footer } from '@/components/sections/Footer';
 import { SiteHeader } from '@/components/sections/Header';
-import { concepts, projects } from '@/data/portfolio';
+import { publicAbout } from '@/lib/server/about';
+import { publishedWork } from '@/lib/server/work';
+
+export const dynamic = 'force-dynamic';
 
 export const metadata: Metadata = {
   title: 'All work — Mazharul Islam Suzon',
@@ -11,10 +14,13 @@ export const metadata: Metadata = {
   alternates: { canonical: '/work' },
 };
 
-export default function WorkPage() {
+export default async function WorkPage() {
+  const [work, about] = await Promise.all([publishedWork(), publicAbout()]);
+  const projects = work.filter(item => item.collection === 'project');
+  const concepts = work.filter(item => item.collection === 'concept');
   return (
     <>
-      <SiteHeader page="archive" />
+      <SiteHeader page="archive" showAbout={!!about} />
       <main id="main" className="archive">
         <div className="wrap archive-head">
           <h1>All work<span>.</span></h1>

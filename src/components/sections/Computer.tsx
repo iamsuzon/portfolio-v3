@@ -1,94 +1,112 @@
 'use client';
 
 /* eslint-disable @next/next/no-img-element -- the original artwork is served as it is */
-import { type ReactNode, useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { reducedMotionQuery } from '@/hooks/dom';
+import { monitorSignal } from './monitor-signal';
 
-export function Computer(): ReactNode {
-  const ref = useRef<SVGSVGElement>(null);
+// Keep the power-up sequence to one appearance per document, including Back navigation.
+let poweredUp = false;
+
+function play(video: HTMLVideoElement) {
+  // The screen can still be activated when the browser blocks automatic playback.
+  void video.play().catch(() => {});
+}
+
+export function Computer() {
+  const ref = useRef<HTMLVideoElement>(null);
+  const screen = useRef<HTMLCanvasElement>(null);
+  const manualPause = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [unavailable, setUnavailable] = useState(false);
 
   useEffect(() => {
-    const face = ref.current;
-    const gaze = face?.querySelector<SVGGElement>('.gaze');
-    const mouth = face?.querySelector<SVGGElement>('.mouth');
-    if (!face || !gaze || !mouth) return;
-    const reducedMotion = reducedMotionQuery();
-    let pointer: { x: number; y: number } | null = null;
-    let frame: number | null = null;
+    const video = ref.current!;
+    const canvas = screen.current!;
+    const reduced = reducedMotionQuery();
+    let inView = !window.IntersectionObserver;
+    let timer: number | undefined;
+    let stopSignal: (() => void) | undefined;
 
-    function follow() {
-      frame = null;
-      const box = face!.getBoundingClientRect();
-      if (!pointer || !box.width || box.bottom <= 0 || box.top >= innerHeight) return;
+    function clearSignal() {
+      clearTimeout(timer);
+      stopSignal?.();
+      stopSignal = undefined;
+      canvas.hidden = true;
+    }
 
-      // Measure from the midpoint of the eyes in the original artwork.
-      const dx = (pointer.x - box.left) * 1254 / box.width - 528;
-      const dy = (pointer.y - box.top) * 1254 / box.height - 379;
-      const distance = Math.hypot(dx, dy, 190);
-      const x = 42 * dx / distance;
-      const y = 24 * dy / distance;
-      gaze!.style.transform = `translate(${x}px, ${y}px)`;
-      mouth!.style.transform = `translate(${x * .42}px, ${y * .42}px)`;
-      face!.classList.add('tracking');
+    function scheduleTracking() {
+      clearSignal();
+      if (video.paused || reduced.matches || !inView || document.hidden) return;
+      timer = window.setTimeout(() => {
+        if (video.paused || reduced.matches || !inView || document.hidden) return;
+        stopSignal = monitorSignal(canvas, video, false, scheduleTracking);
+      }, 9000 + Math.random() * 9000);
     }
-    function schedule() {
-      if (pointer && !frame) frame = requestAnimationFrame(follow);
+
+    function sync() {
+      if (document.hidden || !inView || reduced.matches || video.error) {
+        clearSignal();
+        video.pause();
+        return;
+      }
+      if (manualPause.current || !video.paused || stopSignal) return;
+      if (poweredUp) return play(video);
+      poweredUp = true;
+      stopSignal = monitorSignal(canvas, video, true, () => {
+        stopSignal = undefined;
+        play(video);
+      });
     }
-    function reset() {
-      if (frame) cancelAnimationFrame(frame);
-      pointer = frame = null;
-      face!.classList.remove('tracking');
-      gaze!.style.transform = mouth!.style.transform = '';
-    }
-    function pointermove(event: PointerEvent) {
-      if (event.pointerType !== 'mouse' || reducedMotion.matches) return;
-      pointer = { x: event.clientX, y: event.clientY };
-      schedule();
-    }
-    const root = document.documentElement;
-    window.addEventListener('pointermove', pointermove);
-    window.addEventListener('scroll', schedule, { passive: true });
-    window.addEventListener('resize', schedule);
-    root.addEventListener('pointerleave', reset);
-    window.addEventListener('blur', reset);
-    reducedMotion.addEventListener('change', reset);
+    video.addEventListener('playing', scheduleTracking);
+    video.addEventListener('pause', clearSignal);
+    video.addEventListener('error', clearSignal);
+    const observer = window.IntersectionObserver && new IntersectionObserver(([entry]) => {
+      inView = !!entry?.isIntersecting;
+      sync();
+    });
+    observer?.observe(video);
+    if (!observer) sync();
+    document.addEventListener('visibilitychange', sync);
+    reduced.addEventListener('change', sync);
     return () => {
-      reset();
-      window.removeEventListener('pointermove', pointermove);
-      window.removeEventListener('scroll', schedule);
-      window.removeEventListener('resize', schedule);
-      root.removeEventListener('pointerleave', reset);
-      window.removeEventListener('blur', reset);
-      reducedMotion.removeEventListener('change', reset);
+      clearSignal();
+      video.removeEventListener('playing', scheduleTracking);
+      video.removeEventListener('pause', clearSignal);
+      video.removeEventListener('error', clearSignal);
+      observer?.disconnect();
+      document.removeEventListener('visibilitychange', sync);
+      reduced.removeEventListener('change', sync);
+      video.pause();
     };
   }, []);
 
+  function togglePlayback() {
+    const video = ref.current!;
+    manualPause.current = !video.paused;
+    if (video.paused) play(video);
+    else video.pause();
+  }
+
   return (
     <div className="computer">
-      <img src="/assets/computer.webp" width="1254" height="1254" fetchPriority="high" alt="A translucent cobalt-blue computer with a pixel smile" />
-      <svg ref={ref} className="face" viewBox="0 0 1254 1254" aria-hidden="true">
+      <img src="/assets/computer.webp" width="1254" height="1254" fetchPriority="high" alt="A translucent cobalt-blue computer" />
+      <svg className="symbols" aria-hidden="true" focusable="false">
         <defs>
-          <linearGradient id="screen-glass" x2="95%" y2="55%">
-            <stop stopColor="#373943" />
-            <stop offset=".46" stopColor="#22252b" />
-            <stop offset="1" stopColor="#191a1f" />
-          </linearGradient>
-          <filter id="soft-edge" colorInterpolationFilters="sRGB" x="-25%" y="-25%" width="150%" height="150%">
-            <feGaussianBlur stdDeviation="12" />
-          </filter>
+          {/* The curved glass in the original artwork, normalized to the screen box. */}
+          <clipPath id="monitor-glass" clipPathUnits="objectBoundingBox">
+            <path d="M.055 .117Q.074 .02 .162 .027Q.506 .007 .902 .068Q.975 .077 .975 .162L.955 .867Q.949 .962 .889 .971Q.506 1.014 .102 .923Q.025 .912 .025 .806Q.006 .448 .055 .117Z" />
+          </clipPath>
         </defs>
-        <rect x="407" y="309" width="242" height="226" rx="42" fill="url(#screen-glass)" filter="url(#soft-edge)" />
-        <g transform="translate(528 379) rotate(2.4)">
-          <g className="gaze">
-            <path className="eyes" d="M-78 -28h20v56h-20z M58 -28h20v56h-20z" />
-          </g>
-          <g className="mouth">
-            <path className="smile" d="M-78 64h20v18h-20z M-58 82h22v18h-22z M-36 100h72v18h-72z M36 82h22v18h-22z M58 64h20v18h-20z" />
-            <path className="grin" fillRule="evenodd" d="M-96 60h192v20h-20v20h-20v20h-20v18h-72v-18h-20v-20h-20V80h-20z M-56 79v20h20v20h72V99h20V79z" />
-          </g>
-        </g>
-        <path className="glass" fillOpacity="0" d="M290 233Q300 190 347 193Q529 184 739 211Q778 215 778 253L767 566Q764 608 732 612Q529 631 315 591Q274 586 274 539Q264 380 290 233Z" />
       </svg>
+      <div className="monitor">
+        <video ref={ref} src="/assets/pitch.webm" poster="/assets/pitch-poster.webp"
+          aria-label="Suzon’s video introduction" muted playsInline loop preload="auto"
+          onPlay={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={() => setUnavailable(true)} />
+        <canvas ref={screen} width="352" height="296" aria-hidden="true" />
+        {!unavailable && <button type="button" onClick={togglePlayback}
+          aria-label={playing ? 'Pause introduction' : 'Play introduction'} />}
+      </div>
     </div>
   );
 }

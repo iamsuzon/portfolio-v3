@@ -8,7 +8,7 @@ import { Icon } from '@/components/ui/icons';
 import { plainClick, reducedMotionQuery } from '@/hooks/dom';
 import { useSmartHeader } from '@/hooks/use-smart-header';
 
-export function SiteHeader({ page }: { page: 'home' | 'archive' }): ReactNode {
+export function SiteHeader({ page, showAbout, showExperience }: { page: 'home' | 'archive'; showAbout: boolean; showExperience?: boolean }): ReactNode {
   const header = useRef<HTMLElement>(null);
   const menu = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
@@ -37,9 +37,9 @@ export function SiteHeader({ page }: { page: 'home' | 'archive' }): ReactNode {
         <Logo href={page === 'home' ? '#top' : '/'} width={30} height={37} />
         <nav id="navigation" aria-label="Main" className={open ? 'open' : undefined}>
           {page === 'home' ? (
-            <><a href="#work">Work</a><a href="#gallery">Gallery</a><a href="#services">Services</a><a href="#about">About</a><a href="#faq">FAQ</a></>
+            <><a href="#work">Work</a><a href="#gallery">Gallery</a><a href="#services">Services</a>{showAbout && <a href="#about">About</a>}{showExperience && <a href="#experience">Experience</a>}<a href="#faq">FAQ</a></>
           ) : (
-            <><TransitionLink href="/">Home</TransitionLink><a href="#gallery">Concepts</a><a href="#work">Case studies</a><TransitionLink href="/#about">About</TransitionLink></>
+            <><TransitionLink href="/">Home</TransitionLink><a href="#gallery">Concepts</a><a href="#work">Case studies</a>{showAbout && <TransitionLink href="/#about">About</TransitionLink>}</>
           )}
         </nav>
         <div className="row">

@@ -9,12 +9,13 @@ export interface CoverImage {
 }
 
 export type Cover =
+  | { type: 'image'; image: CoverImage }
   | { type: 'mockup'; tile: string }
   | { type: 'phones' | 'browser' | 'counter'; className: string; images: CoverImage[]; lazy?: boolean };
 
 export interface WorkItem {
   collection: 'project' | 'concept';
-  slug: WorkSlug;
+  slug: string;
   name: string;
   kind: string;
   deck: string;
@@ -27,7 +28,9 @@ export interface WorkItem {
   featured: boolean;
 }
 
-export const projects: WorkItem[] = [
+type OriginalItem = WorkItem & { slug: WorkSlug };
+
+export const projects: OriginalItem[] = [
   {
     collection: 'project',
     slug: 'matjar-online',
@@ -142,7 +145,7 @@ export const projects: WorkItem[] = [
   },
 ];
 
-export const concepts: WorkItem[] = [
+export const concepts: OriginalItem[] = [
   {
     collection: 'concept',
     slug: 'forma',
@@ -316,10 +319,10 @@ export const concepts: WorkItem[] = [
   },
 ];
 
-export const allWork: WorkItem[] = [...projects, ...concepts];
-export const featuredConcepts: WorkItem[] = concepts.filter(item => item.featured);
+export const allWork: OriginalItem[] = [...projects, ...concepts];
+export const featuredConcepts: OriginalItem[] = concepts.filter(item => item.featured);
 
-export function findWork(slug: string): WorkItem | undefined {
+export function findWork(slug: string): OriginalItem | undefined {
   return allWork.find(item => item.slug === slug);
 }
 

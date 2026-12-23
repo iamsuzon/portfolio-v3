@@ -193,7 +193,7 @@ export function WorkBrowser({ page, projects, concepts }: { page: 'home' | 'arch
         </div></div>
       <div className="projects" ref={workGrid}>
         {projects.map(item => (
-          <article key={item.slug} data-type={item.categories.join(' ')} id={cardIds[item.slug]} data-slug={item.slug}
+          <article key={item.slug} data-type={item.categories.join(' ')} id={Object.hasOwn(cardIds, item.slug) ? cardIds[item.slug] : undefined} data-slug={item.slug}
             hidden={!matchesWork(item.categories.join(' '), workFilter)}>
             <Artwork cover={item.cover} />
             <div className="caption">
@@ -204,6 +204,8 @@ export function WorkBrowser({ page, projects, concepts }: { page: 'home' | 'arch
           </article>
         ))}
       </div>
+      {!projects.some(item => matchesWork(item.categories.join(' '), workFilter)) &&
+        <p className="empty-work">No matching projects. {page === 'home' && <TransitionLink href="/work#work">Browse all work</TransitionLink>}</p>}
     </section>
   );
 
@@ -234,6 +236,8 @@ export function WorkBrowser({ page, projects, concepts }: { page: 'home' | 'arch
           </button>
         ))}
       </div>
+      {!concepts.some(item => matchesGallery(item.categories.join(' '), galleryFilter)) &&
+        <p className="empty-work">No concepts in this category.</p>}
       {page === 'home' && (
         <div className="view-all">
           <TransitionLink className="button primary" href="/work" onClick={event => {
